@@ -11,7 +11,7 @@ function App() {
     <div style={{ listStyle: "none" }}>
       <ul>
         <li>
-          <Link to="/Home" style={{ textDecoration: "none" }}>
+          <Link to="/" style={{ textDecoration: "none" }}>
             Home
           </Link>
         </li>
@@ -27,15 +27,13 @@ function App() {
         </li>
       </ul>
       <Routes>
-        <Route path = "/">
-        <Route index element={<Home />} />
+        <Route path = "/" element={<Home />} />
+        {/* <Route index element={<Home />} /> */}
         <Route path="/About" element={<About/>} />
-        <Route path="/products" element={<Products />} >
-          <Route Path="/:id" element={<ProductDetails/>} />
-        </Route>
+        <Route path="/products" element={<Products />} />
+        <Route path="/products/:id" element={<ProductDetails/>} />
 
-        <Route path ="*" element ={<NotFound/>}/>
-        </Route>
+        <Route path ="*" element ={<NotFound/>} />
       </Routes>
     </div>
   );
